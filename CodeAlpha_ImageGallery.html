@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Image Gallery | CodeAlpha</title>
+<style>
+:root{
+    --bg-dark:#0f172a;
+    --card-dark:#1e293b;
+    --text-dark:#e5e7eb;
+    --accent:#38bdf8;
+    --bg-light:#f0f0f0;
+    --card-light:#ffffff;
+    --text-light:#1f2937;
+}
+body{
+    font-family:Arial, sans-serif;
+    margin:0;
+    background:var(--bg-dark);
+    color:var(--text-dark);
+    transition:all 0.3s ease;
+}
+header{text-align:center;padding:20px;}
+header h1{font-size:2rem;margin-bottom:5px;}
+header p{color:#94a3b8;}
+.controls{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin:20px;
+}
+.controls input,
+.controls button{
+    padding:10px 16px;
+    border-radius:8px;
+    border:none;
+    font-size:14px;
+}
+.controls input{width:220px;}
+.controls button{
+    background:var(--accent);
+    cursor:pointer;
+    font-weight:600;
+}
+.controls button:hover{opacity:.85}
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:20px;
+    padding:20px;
+}
+.card{
+    background:var(--card-dark);
+    border-radius:12px;
+    overflow:hidden;
+    transition:transform .3s, background .3s;
+}
+.card:hover{transform:translateY(-6px);}
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    cursor:pointer;
+}
+.card .info{
+    padding:10px;
+    text-align:center;
+    font-size:14px;
+    color:#cbd5f5;
+}
+/* Lightbox */
+#lightbox{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    justify-content:center;
+    align-items:center;
+    z-index:100;
+}
+#lightbox img{
+    max-width:85%;
+    max-height:80%;
+    border-radius:12px;
+}
+.lb-close{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:32px;
+    cursor:pointer;
+}
+.lb-nav{
+    position:absolute;
+    top:50%;
+    font-size:36px;
+    cursor:pointer;
+    user-select:none;
+}
+.lb-prev{left:30px;}
+.lb-next{right:30px;}
+.caption{
+    position:absolute;
+    bottom:40px;
+    color:#e5e7eb;
+    font-size:15px;
+    text-align:center;
+    width:100%;
+}
+#theme-toggle{
+    position:fixed;
+    top:20px;
+    left:20px;
+    padding:10px 14px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:var(--accent);
+    font-weight:600;
+    z-index:100;
+}
+</style>
+</head>
+<body>
+
+<button id="theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
+
+<header>
+<h1>Professional Image Gallery</h1>
+<p>Frontend Development Task — CodeAlpha Internship</p>
+</header>
+
+<div class="controls">
+<input type="text" placeholder="Search images..." onkeyup="searchImages(this.value)">
+<button onclick="filterImages('all')">All</button>
+<button onclick="filterImages('nature')">Nature</button>
+<button onclick="filterImages('city')">City</button>
+<button onclick="filterImages('animal')">Animals</button>
+<button onclick="filterImages('tech')">Technology</button>
+<button onclick="filterImages('food')">Food</button>
+</div>
+
+<div class="gallery" id="gallery">
+
+<!-- NATURE -->
+<div class="card nature" data-title="Mountain View">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80" onclick="openLightbox(0)">
+<div class="info">Mountain View</div>
+</div>
+
+<div class="card nature" data-title="River">
+<img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" onclick="openLightbox(1)">
+<div class="info">River</div>
+</div>
+
+<!-- CITY -->
+<div class="card city" data-title="City Night">
+<img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=600&q=80" onclick="openLightbox(2)">
+<div class="info">City Night</div>
+</div>
+
+<div class="card city" data-title="Bridge">
+<img src="https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&fit=crop&w=600&q=80" onclick="openLightbox(3)">
+<div class="info">Bridge</div>
+</div>
+
+<div class="card city" data-title="Car">
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80" onclick="openLightbox(4)">
+<div class="info">Car</div>
+</div>
+
+<!-- ANIMALS -->
+<div class="card animal" data-title="Dog">
+<img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=600&q=80" onclick="openLightbox(5)">
+<div class="info">Dog</div>
+</div>
+
+<div class="card animal" data-title="Cat">
+<img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=600&q=80" onclick="openLightbox(6)">
+<div class="info">Cat</div>
+</div>
+
+<!-- TECHNOLOGY -->
+<div class="card tech" data-title="Laptop Work">
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80" onclick="openLightbox(7)">
+<div class="info">Laptop Work</div>
+</div>
+
+<div class="card tech" data-title="Programming">
+<img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" onclick="openLightbox(8)">
+<div class="info">Programming</div>
+</div>
+
+<div class="card tech" data-title="Server">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" onclick="openLightbox(9)">
+<div class="info">Server</div>
+</div>
+
+<div class="card tech" data-title="AI">
+<img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" onclick="openLightbox(10)">
+<div class="info">AI</div>
+</div>
+
+<!-- FOOD -->
+<div class="card food" data-title="Dessert">
+<img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" onclick="openLightbox(11)">
+<div class="info">Dessert</div>
+</div>
+
+<div class="card food" data-title="Sushi">
+<img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=600&q=80" onclick="openLightbox(12)">
+<div class="info">Sushi</div>
+</div>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+<span class="lb-close" onclick="closeLightbox()">×</span>
+<span class="lb-nav lb-prev" onclick="changeImage(-1)">❮</span>
+<img id="lb-img">
+<span class="lb-nav lb-next" onclick="changeImage(1)">❯</span>
+<div class="caption" id="caption"></div>
+</div>
+
+<script>
+const galleryImgs = document.querySelectorAll(".card img");
+const galleryCards = document.querySelectorAll(".card");
+let currentIndex = 0;
+
+function openLightbox(i){
+    currentIndex=i; updateLightbox();
+    document.getElementById("lightbox").style.display="flex";
+}
+function closeLightbox(){document.getElementById("lightbox").style.display="none";}
+function changeImage(step){
+    currentIndex=(currentIndex+step+galleryImgs.length)%galleryImgs.length;
+    updateLightbox();
+}
+function updateLightbox(){
+    const img=galleryImgs[currentIndex];
+    document.getElementById("lb-img").src=img.src;
+    document.getElementById("caption").innerText=img.parentElement.dataset.title;
+}
+function filterImages(cat){
+    galleryCards.forEach(c=>c.style.display=(cat==="all"||c.classList.contains(cat))?"block":"none");
+}
+function searchImages(text){
+    text=text.toLowerCase();
+    galleryCards.forEach(c=>c.style.display=c.dataset.title.toLowerCase().includes(text)?"block":"none");
+}
+document.addEventListener("keydown",e=>{
+    if(e.key==="Escape") closeLightbox();
+    if(e.key==="ArrowRight") changeImage(1);
+    if(e.key==="ArrowLeft") changeImage(-1);
+});
+let dark=true;
+function toggleTheme(){
+    dark=!dark;
+    if(dark){
+        document.body.style.background="var(--bg-dark)";
+        document.body.style.color="var(--text-dark)";
+        galleryCards.forEach(c=>c.style.background="var(--card-dark)");
+    }else{
+        document.body.style.background="var(--bg-light)";
+        document.body.style.color="var(--text-light)";
+        galleryCards.forEach(c=>c.style.background="var(--card-light)");
+    }
+}
+</script>
+</body>
+</html>
